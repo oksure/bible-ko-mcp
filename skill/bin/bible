@@ -50,7 +50,7 @@ BIBLE_BOOKS = {
   "Lamentations": ("lam", "예레미야애가", "OT"), "Ezekiel": ("ezk", "에스겔", "OT"),
   "Daniel": ("dan", "다니엘", "OT"), "Hosea": ("hos", "호세아", "OT"),
   "Joel": ("jol", "요엘", "OT"), "Amos": ("amo", "아모스", "OT"),
-  "Obadiah": ("oba", "오바댜", "OT"), "Jonah": ("jon", "요나", "OT"),
+  "Obadiah": ("oba", "오바댜", "OT"), "Jonah": ("jnh", "요나", "OT"),
   "Micah": ("mic", "미가", "OT"), "Nahum": ("nam", "나훔", "OT"),
   "Habakkuk": ("hab", "하박국", "OT"), "Zephaniah": ("zep", "스바냐", "OT"),
   "Haggai": ("hag", "학개", "OT"), "Zechariah": ("zec", "스가랴", "OT"),

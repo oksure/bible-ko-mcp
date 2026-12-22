@@ -14,14 +14,14 @@ MCP (Model Context Protocol) server that provides Korean Bible data from bskorea
 
 ```bash
 npm run build     # Build (must do before testing changes)
-npm test          # Run vitest suite (113 tests, 4 files)
+npm test          # Run vitest suite (114 tests, 4 files)
 npm run watch     # Watch mode (auto-rebuild)
 npm start         # Start MCP server (after building)
 ```
 
 ### Before Committing
 ```bash
-npm test          # Must pass all 113 tests
+npm test          # Must pass all 114 tests
 npm run build     # Must compile without errors
 ```
 

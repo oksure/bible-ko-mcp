@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SimpleCache, findBookCode, getBookInfo, BIBLE_BOOKS, TRANSLATIONS } from '../bible.js';
 import { CONFIG } from '../config.js';
+import { readFileSync } from 'node:fs';
 
 describe('SimpleCache', () => {
   it('stores and retrieves values', () => {
@@ -156,6 +157,14 @@ describe('BIBLE_BOOKS data integrity', () => {
     for (const code of codes) {
       expect(code).toMatch(/^[a-z0-9]{3}$/);
     }
+  });
+
+  // bskorea.or.kr uses jnh for Jonah. It answers an unknown code with a page without verses.
+  it("Jonah uses the site's code in the server, the CLI and the skill reference", () => {
+    expect(BIBLE_BOOKS['Jonah'].code).toBe('jnh');
+    expect(findBookCode('jon')).toBe('jnh'); // the code used up to 0.3.0 still finds the book
+    expect(readFileSync('skill/bin/bible', 'utf8')).toContain('"Jonah": ("jnh", "요나", "OT")');
+    expect(readFileSync('skill/references/books.md', 'utf8')).toContain('| OT | `jnh` | Jonah | 요나 |');
   });
 
   it('all Korean names are non-empty', () => {

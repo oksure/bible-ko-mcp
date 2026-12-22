@@ -51,7 +51,7 @@ export const BIBLE_BOOKS: Record<string, { code: string; korean: string; testame
   "Joel": { code: "jol", korean: "요엘", testament: "OT" },
   "Amos": { code: "amo", korean: "아모스", testament: "OT" },
   "Obadiah": { code: "oba", korean: "오바댜", testament: "OT" },
-  "Jonah": { code: "jon", korean: "요나", testament: "OT" },
+  "Jonah": { code: "jnh", korean: "요나", testament: "OT" },
   "Micah": { code: "mic", korean: "미가", testament: "OT" },
   "Nahum": { code: "nam", korean: "나훔", testament: "OT" },
   "Habakkuk": { code: "hab", korean: "하박국", testament: "OT" },

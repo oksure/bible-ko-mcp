@@ -49,7 +49,7 @@ Book references accept the **English name**, the **Korean name (한글)**, or th
 | OT | `jol` | Joel | 요엘 |
 | OT | `amo` | Amos | 아모스 |
 | OT | `oba` | Obadiah | 오바댜 |
-| OT | `jon` | Jonah | 요나 |
+| OT | `jnh` | Jonah | 요나 |
 | OT | `mic` | Micah | 미가 |
 | OT | `nam` | Nahum | 나훔 |
 | OT | `hab` | Habakkuk | 하박국 |
