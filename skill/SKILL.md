@@ -85,17 +85,16 @@ bible versions
 
 | Code | Name | Notes |
 |------|------|-------|
-| `GAE`  | 개역개정 (Revised Korean) | **default — most reliable parsing** |
-| `GAE1` | 개역한글 | may return 0 verses (different HTML on the source) |
-| `NIR`  | 새번역 | may return 0 verses |
-| `KOR`  | 공동번역 | may return 0 verses |
+| `GAE`  | 개역개정 (Revised Korean) | **default** |
+| `GAE1` | 개역한글 | site code `HAN` |
+| `NIR`  | 새번역 | site code `SAENEW` |
+| `KOR`  | 공동번역 | site code `COG` |
 | `CEV`  | Contemporary English Version | English |
 
 ## Tips & Limitations
 
-- **GAE is the reliable default.** GAE1/NIR/KOR sometimes return 0 verses because
-  the source site uses a different HTML structure for them — a known data-source
-  quirk inherited from the MCP server, not a CLI bug. Verify with GAE first.
+- **Use the codes in the table.** The CLI translates them to the site's own codes.
+  The site answers an unknown code with a page that has no verses, not an error.
 - **Search is bounded**: it scans the first N chapters per book (default 10, `-n`
   to change), not the whole Bible. Narrow with `--books` or `--testament` for
   speed. Search matching is substring, case-insensitive.

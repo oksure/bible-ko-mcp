@@ -1,6 +1,6 @@
 {
   "name": "bible-ko-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "MCP server (and Claude Skill) for the Korean Bible (bskorea.or.kr)",
   "type": "module",
   "main": "build/index.js",

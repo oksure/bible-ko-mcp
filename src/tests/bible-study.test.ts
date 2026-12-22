@@ -207,21 +207,14 @@ describe("Topical Bible Study — Faith, Hope, Love", () => {
 // ─── Translation Comparison (Exegesis) ───────────────────────────────────────
 
 describe("Translation Comparison for Deeper Study", () => {
-  it("John 3:16 in GAE and GAE1 should both return a response", async () => {
+  it("John 3:16 in GAE and GAE1 both return the verse", async () => {
     const [gae, gae1] = await Promise.all([
       fetchChapter("jhn", 3, "GAE"),
       fetchChapter("jhn", 3, "GAE1"),
     ]);
-    // GAE is always reliable
-    const gaeVerse = gae.verses.find((v) => v.number === 16);
-    expect(gaeVerse).toBeDefined();
-    expect(gaeVerse!.text).toMatch(/하나님이 세상을/);
-    // GAE1 HTML differs — verify we got a response object (may parse 0 verses)
-    expect(gae1.version).toBe("GAE1");
-    const gae1Verse = gae1.verses.find((v) => v.number === 16);
-    if (gae1Verse) {
-      // If GAE1 parsed successfully, verify content as well
-      expect(gae1Verse.text).toMatch(/하나님이 세상을/);
+    for (const chapter of [gae, gae1]) {
+      expect(chapter.verses).toHaveLength(36);
+      expect(chapter.verses.find((v) => v.number === 16)!.text).toMatch(/하나님이 세상을/);
     }
   });
 
@@ -230,15 +223,9 @@ describe("Translation Comparison for Deeper Study", () => {
       fetchChapter("psa", 23, "GAE"),
       fetchChapter("psa", 23, "GAE1"),
     ]);
-    // GAE is always reliable
-    const gaeV1 = gae.verses.find((v) => v.number === 1);
-    expect(gaeV1).toBeDefined();
-    expect(gaeV1!.text).toMatch(/여호와|목자/);
-    // GAE1 HTML differs — verify we got a response object
-    expect(gae1.version).toBe("GAE1");
-    const gae1V1 = gae1.verses.find((v) => v.number === 1);
-    if (gae1V1) {
-      expect(gae1V1.text).toMatch(/여호와|목자/);
+    for (const chapter of [gae, gae1]) {
+      expect(chapter.verses).toHaveLength(6);
+      expect(chapter.verses[0].text).toMatch(/여호와.*목자/);
     }
   });
 
@@ -248,18 +235,17 @@ describe("Translation Comparison for Deeper Study", () => {
     expect(chapter.versionName).toContain("개역개정");
   });
 
-  it("GAE1 translation metadata is correct", async () => {
-    const chapter = await fetchChapter("jhn", 1, "GAE1");
-    expect(chapter.version).toBe("GAE1");
-    expect(chapter.versionName).toContain("개역한글");
-  });
-
-  it("NIR translation returns a response (may have different verse count)", async () => {
-    const chapter = await fetchChapter("jhn", 3, "NIR");
-    expect(chapter.version).toBe("NIR");
-    // NIR HTML structure may differ — we just confirm a response is returned
-    // without throwing. 0 verses is allowed (known HTML difference).
-    expect(Array.isArray(chapter.verses)).toBe(true);
+  // John 3:16 wording differs by translation, so it shows that the right text came back.
+  it.each([
+    ["GAE1", "개역한글", /저를 믿는 자마다 멸망치 않고/],
+    ["NIR", "새번역", /하나님께서 세상을 이처럼 사랑하셔서/],
+    ["KOR", "공동번역", /하느님은 이 세상을 극진히 사랑하셔서/],
+  ])("%s returns all of John 3 in that translation", async (version, name, wording) => {
+    const chapter = await fetchChapter("jhn", 3, version);
+    expect(chapter.version).toBe(version);
+    expect(chapter.versionName).toContain(name);
+    expect(chapter.verses).toHaveLength(36);
+    expect(chapter.verses.find((v) => v.number === 16)!.text).toMatch(wording);
   });
 });
 

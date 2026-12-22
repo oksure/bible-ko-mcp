@@ -98,6 +98,13 @@ export const TRANSLATIONS: Record<string, string> = {
   "CEV": "CEV (Contemporary English Version)",
 };
 
+// bskorea.or.kr's own code where it differs from ours. An unknown code gets a page without verses.
+const SITE_VERSION_CODES: Record<string, string> = {
+  "GAE1": "HAN",
+  "NIR": "SAENEW",
+  "KOR": "COG",
+};
+
 // Simple cache implementation
 export class SimpleCache<T> {
   private cache: Map<string, { data: T; timestamp: number }>;
@@ -191,7 +198,7 @@ export async function fetchChapter(
     return cached;
   }
 
-  const url = `${CONFIG.API.BASE_URL}?version=${version}&book=${bookCode}&chap=${chapter}`;
+  const url = `${CONFIG.API.BASE_URL}?version=${SITE_VERSION_CODES[version] ?? version}&book=${bookCode}&chap=${chapter}`;
 
   for (let attempt = 0; attempt <= CONFIG.API.RETRY.MAX_RETRIES; attempt++) {
     const controller = new AbortController();

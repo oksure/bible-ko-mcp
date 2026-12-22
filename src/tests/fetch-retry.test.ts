@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fetchChapter, verseCache, BIBLE_BOOKS, TRANSLATIONS } from '../bible.js';
 import { CONFIG } from '../config.js';
+import { execFileSync } from 'node:child_process';
 
 // Mock node-fetch
 vi.mock('node-fetch', () => ({
@@ -101,6 +102,40 @@ describe('fetchChapter — HTML parsing', () => {
     expect(result.verses).toHaveLength(0);
     expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('No verses parsed'));
     consoleSpy.mockRestore();
+  });
+});
+
+describe('fetchChapter — site version codes', () => {
+  it.each([
+    ['GAE', 'GAE'],
+    ['GAE1', 'HAN'],
+    ['NIR', 'SAENEW'],
+    ['KOR', 'COG'],
+    ['CEV', 'CEV'],
+  ])('%s requests version=%s and keeps its own label', async (version, siteCode) => {
+    mockFetch.mockResolvedValueOnce(mockResponse(verseHtml([[1, '본문']])));
+
+    const result = await fetchChapter('jhn', 3, version);
+    expect(new URL(String(mockFetch.mock.calls[0][0])).searchParams.get('version')).toBe(siteCode);
+    expect(result.version).toBe(version);
+    expect(result.versionName).toBe(TRANSLATIONS[version]);
+  });
+
+  it('the bundled Python CLI requests the same codes', () => {
+    const script = `
+import json, runpy, urllib.error, urllib.parse, urllib.request
+cli = runpy.run_path("skill/bin/bible")
+seen = {}
+def fake(req, timeout=None):
+  seen[ver] = urllib.parse.parse_qs(urllib.parse.urlparse(req.full_url).query)["version"][0]
+  raise urllib.error.URLError("offline")
+urllib.request.urlopen = fake
+for ver in cli["TRANSLATIONS"]:
+  try: cli["fetch_chapter"]("jhn", 3, ver)
+  except SystemExit: pass
+print(json.dumps(seen))`;
+    const seen = JSON.parse(execFileSync('python3', ['-c', script], { encoding: 'utf8' }));
+    expect(seen).toEqual({ GAE: 'GAE', GAE1: 'HAN', NIR: 'SAENEW', KOR: 'COG', CEV: 'CEV' });
   });
 });
 

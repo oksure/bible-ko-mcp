@@ -14,14 +14,14 @@ MCP (Model Context Protocol) server that provides Korean Bible data from bskorea
 
 ```bash
 npm run build     # Build (must do before testing changes)
-npm test          # Run vitest suite (106 tests, 4 files)
+npm test          # Run vitest suite (113 tests, 4 files)
 npm run watch     # Watch mode (auto-rebuild)
 npm start         # Start MCP server (after building)
 ```
 
 ### Before Committing
 ```bash
-npm test          # Must pass all 106 tests
+npm test          # Must pass all 113 tests
 npm run build     # Must compile without errors
 ```
 
@@ -66,9 +66,9 @@ Parser logic (in `fetchChapter()` in bible.ts):
 
 ### Translation Support
 
-**GAE (개역개정)** is the primary/default — most reliable parsing.
+**GAE (개역개정)** is the default.
 
-Other translations (GAE1, NIR, KOR, CEV) may use different HTML structures and sometimes return 0 verses. Always test with GAE first.
+Our codes GAE1, NIR and KOR are not the site's codes. `SITE_VERSION_CODES` in src/bible.ts (and in `skill/bin/bible`) maps them to HAN, SAENEW and COG. The site answers an unknown code with a page that has no verses, so a wrong code looks like a parsing problem.
 
 ### Search Limitations
 
@@ -92,7 +92,8 @@ Search scans first 10 chapters per book (configurable via CONFIG.SEARCH.CHAPTERS
 
 ### Adding a New Translation
 1. Add to `TRANSLATIONS` in src/bible.ts
-2. Test parsing with the new version code
+2. If the site uses another code, add it to `SITE_VERSION_CODES` in src/bible.ts and `skill/bin/bible`
+3. Add a test that requires verses for the new code
 
 ## Publishing
 

@@ -47,6 +47,5 @@ bible chapter 시편 1
   from always-on MCP servers toward on-demand skills; this repo ships both so you
   can pick per context.
 
-Both read the same source (대한성서공회, bskorea.or.kr) and share the same
-known limitation: GAE (개역개정) parses reliably; GAE1/NIR/KOR sometimes return 0
-verses because the source uses a different HTML structure for them.
+Both read the same source (대한성서공회, bskorea.or.kr) and take the same five
+translation codes: GAE, GAE1, NIR, KOR and CEV.

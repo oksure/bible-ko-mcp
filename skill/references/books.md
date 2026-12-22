@@ -12,7 +12,7 @@ Book references accept the **English name**, the **Korean name (한글)**, or th
 | `KOR` | 공동번역 (Common Translation) |
 | `CEV` | CEV (Contemporary English Version) |
 
-> `GAE` (개역개정) is the reliable default. GAE1/NIR/KOR may return 0 verses on the source site; verify with GAE.
+> `GAE` (개역개정) is the default. The site itself calls GAE1 `HAN`, NIR `SAENEW` and KOR `COG`; the CLI translates them.
 
 ## Books (66)
 

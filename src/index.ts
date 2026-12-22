@@ -16,7 +16,7 @@ import { BIBLE_BOOKS, TRANSLATIONS, SimpleCache, findBookCode, getBookInfo, fetc
 const server = new Server(
   {
     name: "bible-ko-mcp",
-    version: "0.2.2",
+    version: "0.3.1",
   },
   {
     capabilities: {
